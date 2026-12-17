@@ -30,6 +30,8 @@ import com.example.jpcbasics.ui.theme.JpcBasicsTheme
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.coerceAtLeast
 
 class MainActivity : ComponentActivity() {
@@ -94,7 +96,7 @@ fun OnboardingPreview() {
 
 @Preview(showBackground = true, widthDp = 320, heightDp = 520)
 @Composable
-fun MyAppPreview(modifier: Modifier = Modifier) {
+fun MyAppPreview() {
     JpcBasicsTheme {
         MyApp(Modifier.fillMaxSize())
     }
@@ -126,15 +128,19 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier.padding(vertical = 4.dp, horizontal = 8.dp)
     ) {
-        Row(modifier = Modifier.padding(24.dp)) {
             Row(modifier = Modifier.padding(24.dp)) {
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .padding(bottom = extraPadding.coerceAtLeast(0.dp))
                 ) {
-                    Text(text = "Hello")
-                    Text(text = "$name!")
+                    Text(text = "Hello ")
+                    Text(
+                        text = "$name!",
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    )
                 }
                 ElevatedButton(onClick = { expanded = !expanded }) {
                     Text(
@@ -146,7 +152,6 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
             }
         }
     }
-}
 
 // Top-level preview
 @Preview(showBackground = true, name = "Text Preview", heightDp = 520, widthDp = 320)
