@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -132,7 +133,8 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.primary,
         modifier = modifier.padding(vertical = 4.dp, horizontal = 8.dp)
     ) {
-            Row(modifier = Modifier.padding(24.dp)) {
+        Column(modifier = Modifier.padding(24.dp)) {
+            Row {
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -147,13 +149,17 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
                     )
                 }
                 ElevatedButton(onClick = { expanded = !expanded }) {
-                    Text(
-                        if (expanded) {
-                            "Show Less"
-                        } else "Show More"
-                    )
+                    IconButton {
+
+                    }
                 }
             }
+            if(expanded) {
+                Text(
+                    text = "This is the show more text that is displayed",
+                )
+            }
+        }
         }
     }
 

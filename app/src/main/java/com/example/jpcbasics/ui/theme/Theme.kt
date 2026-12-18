@@ -28,7 +28,7 @@ private val LightColorScheme = lightColorScheme(
     secondary = PurpleGrey40,
     tertiary = Pink40,
     surface = Blue,
-    onSurface = Color,
+    onSurface = White,
     primary = LightBlue,
     onPrimary = Navy
     )
